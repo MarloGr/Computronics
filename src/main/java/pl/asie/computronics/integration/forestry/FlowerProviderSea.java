@@ -27,7 +27,9 @@ public class FlowerProviderSea implements IFlowerProvider, IFlowerAcceptableRule
         if (block != null) {
             Fluid fluid = FluidRegistry.lookupFluidForBlock(block);
             if (fluid != null && FluidRegistry.isFluidRegistered(fluid)) {
-                if ("water".equals(fluid.getName())) {
+                Fluid saltwater = FluidRegistry.getFluid("saltwater");
+                Fluid flowerFluid = saltwater != null && saltwater.getBlock() != null ? saltwater : FluidRegistry.WATER;
+                if (fluid == flowerFluid) {
                     if (block instanceof IFluidBlock) {
                         return ((IFluidBlock) block).canDrain(world, x, y, z);
                     } else {
